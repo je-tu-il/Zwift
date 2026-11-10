@@ -1,0 +1,20 @@
+# Dépendances pour Zwift Offline (zoffline) — Émulateur & Serveur Cyclisme
+Crypto
+aiohttp
+beautifulsoup4
+country_converter
+discord
+dnspython
+fitdecode
+flask
+flask_login
+flask_sqlalchemy
+fuzzywuzzy
+garth
+gevent
+google
+jwt
+requests
+sqlalchemy
+stravalib
+werkzeug

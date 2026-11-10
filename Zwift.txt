@@ -1,0 +1,11 @@
+## Bilan Technique : Contournement Zwift Offline (zoffline)
+
+* **Architecture technique :** Utilisation du projet `zoffline` agissant en tant que serveur d'authentification et d'API local, combiné à une redirection DNS locale via le fichier `hosts` pointant vers `127.0.0.1` pour les domaines Zwift.
+* **Certificats SSL :** Le certificat racine de zoffline (`*.zwift.com`) doit être installé dans le magasin Windows (`LocalMachine\Root`) et le bundle de certificats de l'application (`cacert.pem` situé dans le dossier de données Zwift) doit inclure à sa fin le certificat spécifique de zoffline pour éviter les erreurs de type `unknown ca` ou `SSLEOFError`.
+* **Problématique de version (Build mismatch) :** Le serveur zoffline officiel gère par défaut la version **1.114.0 (161738)**, alors que l'installation locale est en version **1.121.0 (165303)**. Cette divergence provoque un rejet des connexions sécurisées ou une erreur de patch (`Z110`).
+* **Résolution de la compatibilité :** Deux options s'imposent pour stabiliser le fonctionnement :
+1. Rétrograder (downgrader) l'exécutable et les fichiers du client Zwift vers la build `161738` pleinement supportée par zoffline.
+2. Éviter d'utiliser le lanceur officiel (`ZwiftLauncher.exe`) qui déclenche des vérifications de mise à jour automatiques bloquées par l'environnement hors-ligne.
+
+
+* **Cheminement d'exécution :** Le serveur local `zoffline` doit être actif en arrière-plan avant d'initialiser le client du jeu pour valider les requêtes `/api/auth` en HTTP 200.
