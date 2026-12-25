@@ -33,3 +33,4 @@ models_gguf/
 .env
 .DS_Store
 Thumbs.db
+installeur/sortie/

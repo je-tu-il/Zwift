@@ -39,31 +39,41 @@ Zwift/
 
 ---
 
-## 🚀 Procédure d'Installation & Lancement
+## 🚀 Installation en une fois
 
-### 1. Installation du Client Zwift
-Exécuter `ZwiftSetup.exe` pour installer le jeu.
+1. Compiler l'installeur : `installeur\compiler.bat` (demande Inno Setup 6), ce qui crée `installeur\sortie\ZwiftOffline-Setup.exe`.
+2. Lancer `ZwiftOffline-Setup.exe`. Il installe le serveur, le certificat, la redirection `hosts` et les raccourcis.
+3. Utiliser le raccourci **Zwift Offline** : il démarre le serveur, puis le jeu, et arrête le serveur à la fin.
 
-### 2. Configuration des Certificats SSL
-1. Lancer le script de génération SSL dans `zwift-offline-master/scripts/` ou utiliser le certificat généré par `zoffline`.
-2. Importer `cert.crt` dans **Windows > Gérer les certificats d'ordinateur > Autorités de certification racines de confiance**.
-3. Ouvrir le fichier `cacert.pem` présent dans le dossier d'installation de Zwift (ex: `C:\Program Files (x86)\Zwift\data\`) et ajouter à la toute fin le contenu texte du certificat `cert.pem`.
+Pour rejouer en ligne : menu Démarrer › **Revenir à Zwift en ligne**. Désinstaller remet aussi tout en place, en gardant vos progrès dans `C:\ProgramData\ZwiftOffline`.
 
-### 3. Redirection DNS (`hosts`)
-Ajouter les lignes suivantes dans `C:\Windows\System32\drivers\etc\hosts` (avec droits administrateur) :
-```text
-127.0.0.1 secure.zwift.com
-127.0.0.1 us-or-rly101.zwift.com
-127.0.0.1 cdn.zwift.com
-127.0.0.1 launcher.zwift.com
+### Kit complet sans Internet
+
+Le jeu Zwift appartient à Zwift Inc. : il n'est ni inclus ni à redistribuer. Pour votre usage, posez à côté du Setup :
+
+```
+ZwiftOffline-Setup.exe
+Zwift\            copie de C:\Program Files (x86)\Zwift d'un PC où le jeu est à jour
+storage\          facultatif : vos progrès zoffline
 ```
 
-### 4. Démarrage
-1. Lancer le serveur zoffline :
-   - Soit en double-cliquant sur `zoffline_1.0.165303.exe`.
-   - Soit en ligne de commande : `python zwift-offline-master/zwift-offline-master/standalone.py`.
-2. Vérifier que la console indique que le serveur écoute.
-3. Lancer directement l'exécutable du jeu : `ZwiftApp.exe` (**ne pas lancer `ZwiftLauncher.exe`**).
+Le Setup les copie si Zwift n'est pas déjà installé. Avec `ZwiftSetup.exe` à la place du dossier, il lance l'installation officielle (Internet requis la première fois).
+
+### Home-trainer Tacx
+
+Le home-trainer se connecte directement au jeu, en Bluetooth ou ANT+ : le serveur local n'intervient pas. Un modèle reconnu par Zwift en ligne l'est donc aussi hors-ligne. ANT+ demande une clé USB. Non testé avec un appareil réel.
+
+### iPhone et iPad
+
+Pas d'IPA : il faudrait déchiffrer et modifier l'application de Zwift, ce que ce projet ne fait pas. zoffline ne documente que Windows, macOS, Linux (serveur) et Android.
+
+### Sécurité
+
+Le certificat installé ne vaut que pour `*.zwift.com`, mais sa clé privée est publique (elle est fournie par zoffline). Utilisez **Revenir à Zwift en ligne** avant toute connexion à votre vrai compte. Le serveur n'écoute que sur ce PC.
+
+### Tests
+
+`powershell -ExecutionPolicy Bypass -File installeur\tests\test.ps1` : essaie la configuration sur des fichiers temporaires.
 
 ---
 
@@ -84,7 +94,6 @@ Ajouter les lignes suivantes dans `C:\Windows\System32\drivers\etc\hosts` (avec 
 Si vous devez faire évoluer ce système :
 1. **Actualisation des Définitions Protobuf (`protobuf/`)** :
    - Lors des mises à jour majeures du protocole réseau Zwift, inspecter les trames UDP/TCP avec Wireshark et recompiler les fichiers `.proto` avec `protoc`.
-2. **Script d'Automatisation 1-Clic (`setup_offline.ps1`)** :
-   - Développer un script PowerShell automatisant l'écriture dans le fichier `hosts`, l'installation du certificat dans le magasin Windows et le patch automatique du fichier `cacert.pem`.
+2. **Installeur** : fait, voir `installeur/`.
 3. **Génération de Fichiers FIT & Strava Export** :
    - Permettre l'exportation directe des fichiers `.fit` d'activités enregistrées hors-ligne pour les synchroniser manuellement avec Strava ou Garmin Connect.
